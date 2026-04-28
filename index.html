@@ -1,0 +1,1055 @@
+when im posting <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriGuard - Agricultural Monitoring System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-branding">
+            <div style="display:flex; align-items:center; gap:0.8rem; flex-wrap:wrap;">
+                <img class="site-logo" src="logo.svg" alt="AgriGuard logo">
+                <div>
+                    <h1>AgriGuard</h1>
+                    <p>Agricultural Monitoring System</p>
+                </div>
+            </div>
+            <div class="header-actions" id="header-actions">
+                <a class="button button-outline" href="login.html">Login</a>
+                <a class="button button-primary" href="signup.html">Sign Up</a>
+            </div>
+        </div>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#weather">Weather Data</a></li>
+            <li><a href="#crops">Crop Status</a></li>
+            <li><a href="#sensors">Sensors</a></li>
+            <li><a href="#marketplace">Marketplace</a></li>
+            <li><a href="#alerts">Alerts</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="dashboard" class="hero-section">
+            <div class="hero-copy">
+                <h2>Dashboard</h2>
+                <p>Welcome to AgriGuard. Monitor your agricultural data in a modern interface designed for farmers and
+                    agribusiness teams.</p>
+                <p><a class="button button-primary" href="data.xml">Explore Agricultural Data</a></p>
+            </div>
+            <div class="hero-grid">
+                <img class="hero-image" src="placeholder.svg" alt="Dashboard illustration">
+                <div class="hero-card">
+                    <h3>Live Weather Insights</h3>
+                    <p>Track temperature, humidity, and rainfall trends across your fields.</p>
+                </div>
+                <div class="hero-card">
+                    <h3>Crop Health Overview</h3>
+                    <p>See crop performance at a glance and identify areas that need attention.</p>
+                </div>
+                <div class="hero-card">
+                    <h3>Marketplace Access</h3>
+                    <p>Buy and sell seeds, produce, and equipment directly from the dashboard.</p>
+                </div>
+            </div>
+        </section>
+        <section id="weather">
+            <h2>Weather Data</h2>
+            <p>Current weather conditions.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Temperature</th>
+                        <th>Humidity</th>
+                        <th>Rainfall</th>
+                    </tr>
+
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </section>
+        <section id="crops">
+            <h2>Crop Status</h2>
+            <p>Status of crops.</p>
+            <ul id="cropstatuslist">
+            </ul>
+        </section>
+        <section id="sensors">
+            <h2>Sensor Readings</h2>
+            <p>Real-time sensor data from weather and pest monitoring devices.</p>
+            <h3>Weather Sensors</h3>
+            <table id="weatherSensors">
+                <thead>
+                    <tr>
+                        <th>Sensor ID</th>
+                        <th>Location</th>
+                        <th>Temperature</th>
+                        <th>Humidity</th>
+                        <th>Wind Speed</th>
+                        <th>Last Update</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+            <h3>Pest Sensors</h3>
+            <table id="pestsensor">
+                <thead>
+                    <tr>
+                        <th>Sensor ID</th>
+                        <th>Location</th>
+                        <th>Pest Type</th>
+                        <th>Detection Level</th>
+                        <th>Status</th>
+                        <th>Last Update</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </section>
+        <section id="marketplace">
+            <h2>Marketplace</h2>
+            <p>Buy and sell agricultural products and equipment.</p>
+            <h3>Available Products</h3>
+            <div class="marketplace-grid" id="market_items">
+
+            </div>
+
+            <div id="negotiation-panel" class="chat-panel hidden">
+                <div class="chat-header">
+                    <div>
+                        <h4 id="chat-product-title">Negotiation</h4>
+                        <p id="chat-product-seller" class="chat-meta"></p>
+                    </div>
+                    <button type="button" id="close-chat" class="button button-outline">Close</button>
+                </div>
+                <div id="chat-messages" class="chat-messages"></div>
+                <form id="chat-form" class="chat-form">
+                    <input id="chat-input" type="text" placeholder="Write a message to the seller..." required>
+                    <button type="submit" class="button button-primary">Send</button>
+                </form>
+            </div>
+
+            <div id="edit-panel" class="chat-panel hidden">
+                <div class="chat-header">
+                    <div>
+                        <h4>Edit Product</h4>
+                        <p class="chat-meta">Update name, description, price, location, and image.</p>
+                    </div>
+                    <button type="button" id="close-edit" class="button button-outline">Close</button>
+                </div>
+                <form id="edit-form" class="chat-form">
+                    <input id="edit-name" type="text" placeholder="Product name" required>
+                    <input id="edit-description" type="text" placeholder="Description" required>
+                    <input id="edit-price" type="number" placeholder="Price" step="0.01" required>
+                    <input id="edit-location" type="text" placeholder="Location" required>
+                    <input id="edit-seller" type="text" placeholder="Seller display name" required>
+                    <input id="edit-image-input" type="file" accept="image/*">
+                <input id="edit-product-id" type="hidden">
+                    <div id="edit-image-preview" style="display:none; margin-top:10px; text-align:center;">
+                        <img id="edit-current-image" src="" alt="Current product image" style="max-width:100%; border-radius:12px; margin-bottom:10px;" />
+                    </div>
+                    <button type="submit" class="button button-primary">Save</button>
+                </form>
+            </div>
+
+            <h3>Sell Your Products</h3>
+            <form class="sell-form" enctype="multipart/form-data">
+                <input id="product-name" type="text" placeholder="Product Name" required>
+                <input id="product-description" type="text" placeholder="Description" required>
+                <input id="product-price" type="number" placeholder="Price" step="0.01" required>
+                <input id="product-quantity" type="number" placeholder="Quantity" required>
+                <input id="product-location" type="text" placeholder="Location" required>
+
+                <input id="product-image-input" type="file" accept="image/*" required>
+
+                <div id="file-preview" style="display:none; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+                    <span id="file-name"></span>
+                    <button type="button" id="remove-file-button">Remove file</button>
+                </div>
+
+                <button id="submit-product" type="submit">List Product</button>
+            </form>
+        </section>
+        <section id="alerts">
+            <h2>Alerts</h2>
+            <p>System alerts.</p>
+            <ul id="alertlist">
+
+            </ul>
+            <div class="alert info" id="loadAlertInfo">
+                <strong>Info</strong>: Loading current alerts for Padre Garcia...
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 AgriGuard. All rights reserved.</p>
+    </footer>
+
+
+    // Database Functions
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
+
+        const supabaseUrl = 'https://txjmluwbwvwzokcnelrl.supabase.co'
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR4am1sdXdid3Z3em9rY25lbHJsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcyNjE0OTIsImV4cCI6MjA5MjgzNzQ5Mn0.rFaInFV0_fLLuiIm9uPdrvnGYZJ5FMYhE6KnNhKMYYU'
+
+        const supabase = createClient(supabaseUrl, supabaseKey)
+        let latestWeatherUpdate;
+        let pestSensors;
+        let currentUserEmail = null;
+        let currentUserRole = 'buyer';
+        let currentUserId = null;
+        let currentChatProduct = null;
+        async function fetchPadreGarciaWeather() {
+            const latitude = 14.1484;
+            const longitude = 121.1888;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&hourly=relativehumidity_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,weathercode&timezone=Asia/Manila`;
+            const response = await fetch(url);
+            if (!response.ok) throw new Error('Weather API request failed');
+            return response.json();
+        }
+
+        //Update weather table today
+        async function updateWeatherTable() {
+            try {
+                const data = await fetchPadreGarciaWeather();
+                const currentTime = data.current_weather.time;
+                const index = data.hourly.time.indexOf(currentTime);
+                const humidity = data.hourly.relativehumidity_2m[index] + "%";
+
+                console.log("weather data", data)
+
+                // 1. Get the raw API time and chop off the time portion
+                const rawApiDate = data.current_weather.time; // "2026-04-27T14:00"
+                const apiDateOnly = rawApiDate.split('T')[0]; // "2026-04-27"
+
+                const apiTemp = data.current_weather.temperature + "°C";
+                const apiRainfall = data.daily.precipitation_sum[0] + "mm";
+                console.log(latestWeatherUpdate + " " + apiDateOnly)
+
+
+                if (apiDateOnly !== latestWeatherUpdate) {
+
+                    // --- INSERT DATA INTO SUPABASE ---
+                    const { error } = await supabase
+                        .from('weather')
+                        .insert([
+                            {
+                                date: apiDateOnly,
+                                temperature: apiTemp,
+                                humidity: humidity,
+                                rainfall: apiRainfall
+                            }
+                        ]);
+
+                    if (error) {
+                        console.error("Error inserting weather data:", error);
+                    } else {
+                        console.log("Weather data successfully saved to database!");
+                    }
+                }
+            } catch (err) {
+                console.error("Failed to fetch or save weather:", err);
+            }
+        }
+
+        //Load weather sensors
+        async function loadWeatherSensor() {
+            const { data, error } = await supabase
+                .from('weathersensor')
+                .select('*')
+                .order('lastupdate', { ascending: false })
+
+            console.log('DATA:', data)
+            console.log('ERROR:', error)
+            if (error) return
+            renderWeatherSensor(data)
+        }
+
+        function renderWeatherSensor(data) {
+            const tbody = document.querySelector('#weatherSensors tbody')
+            tbody.innerHTML = ''
+
+            data.forEach(row => {
+                const tr = document.createElement('tr')
+                const rawDate = new Date(row.lastupdate);
+                const formattedDate = rawDate.toLocaleString('en-US', {
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric',
+                    hour: 'numeric',
+                    minute: '2-digit',
+                    hour12: true
+                });
+
+                tr.innerHTML = `
+          <td>${row.id}</td>
+          <td>${row.location}</td>
+          <td>${row.temperature}</td>
+          <td>${row.humidity}</td>
+          <td>${row.windspeed}</td>
+          <td>${formattedDate}</td>
+        `
+
+                tbody.appendChild(tr)
+            })
+        }
+
+        //Load Weather today
+        async function loadWeather() {
+            const { data, error } = await supabase
+                .from('weather')
+                .select('*')
+                .order('date', { ascending: false })
+
+            console.log('DATA:', data)
+            console.log('ERROR:', error)
+
+            if (error) return
+
+            if (data.length > 0) {
+                latestWeatherUpdate = data[0].date
+            }
+            renderWeatherTable(data)
+        }
+
+        function renderWeatherTable(data) {
+            const tbody = document.querySelector('#weather tbody')
+            tbody.innerHTML = ''
+
+            data.forEach(row => {
+                const tr = document.createElement('tr')
+
+                tr.innerHTML = `
+          <td>${row.date}</td>
+          <td>${row.temperature}</td>
+          <td>${row.humidity}</td>
+          <td>${row.rainfall}</td>
+        `
+
+                tbody.appendChild(tr)
+            })
+        }
+
+        //Pests
+        async function loadPestSensors() {
+            const { data, error } = await supabase
+                .from('pestsensor')
+                .select('*')
+                .order('lastupdate', { ascending: false })
+
+            console.log('DATA:', data)
+            console.log('ERROR:', error)
+
+            if (error) return
+
+            renderPestSensorsTable(data)
+            pestSensors = data
+
+            console.log(pestSensors)
+        }
+        function renderPestSensorsTable(data) {
+            // 1. Target the specific table by its unique ID
+            const tbody = document.querySelector('#pestsensor tbody');
+
+            // Clear out any existing rows
+            tbody.innerHTML = '';
+
+            data.forEach(row => {
+                const tr = document.createElement('tr');
+                // 1. Convert the Supabase timestamp into a JavaScript Date object
+                const rawDate = new Date(row.lastupdate);
+
+                // 2. Format it to "April 12, 2026, 10:00 AM" using the local timezone
+                const formattedDate = rawDate.toLocaleString('en-US', {
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric',
+                    hour: 'numeric',
+                    minute: '2-digit',
+                    hour12: true
+                });
+
+                // Sensor ID | Location | Pest Type | Detection Level | Status | Last Update
+                tr.innerHTML = `
+          <td>${row.id || 'N/A'}</td> 
+          <td>${row.location}</td>
+          <td>${row.pesttype}</td>
+          <td>${row.detectionlevel}</td>
+          <td>${row.status}</td>
+          <td>${formattedDate}</td>
+        `;
+
+                tbody.appendChild(tr);
+            });
+        }
+
+
+        //Crops status list
+        async function loadCropStatus() {
+            const { data, error } = await supabase
+                .from('crop')
+                .select('*')
+
+            console.log('DATA:', data)
+            console.log('ERROR:', error)
+
+            if (error) return
+
+            renderCropStatusList(data)
+        }
+        function renderCropStatusList(data) {
+
+            const list = document.querySelector('#cropstatuslist');
+
+            // Quick safety check to prevent crashes if the HTML is missing
+            if (!list) {
+                console.error("Could not find the list element in the HTML!");
+                return;
+            }
+
+            // Clear out any existing rows
+            list.innerHTML = '';
+
+            data.forEach(row => {
+                const li = document.createElement('li');
+
+                // 2. Use innerHTML instead of textContent so the <strong> tags actually work!
+                li.innerHTML = `<strong>${row.name}</strong> | ${row.status} | ${row.yield}`;
+
+                list.appendChild(li);
+            });
+        }
+
+        //Alerts check
+        async function updateAlerts() {
+            const data = await fetchPadreGarciaWeather()
+            const current = data.current_weather;
+            const currentTime = current.time;
+            const index = data.hourly.time.indexOf(currentTime);
+            const humidity = data.hourly.relativehumidity_2m[index] + "%";
+            const rainToday = data.daily.precipitation_sum[0];
+            const alerts = [];
+            const pestNote = 'Note: Inspect crops for pests and apply preventive measures if needed.';
+            const alertInfo = document.getElementById("loadAlertInfo")
+            if (current.temperature >= 33) {
+                alerts.push({
+                    level: 'Immediate',
+                    type: 'immediate',
+                    title: 'High Temperature',
+                    message: `Current temperature is ${current.temperature.toFixed(1)}°C in Padre Garcia.`
+                });
+            }
+            if (humidity >= 78 && rainToday > 0) {
+                alerts.push({
+                    level: 'Warning',
+                    type: 'warning',
+                    title: 'Wet Crop Risk',
+                    message: `Humidity ${humidity}% with ${rainToday.toFixed(1)} mm rain may increase pest and fungus risk.`
+                });
+            }
+            if (current.windspeed >= 25) {
+                alerts.push({
+                    level: 'Warning',
+                    type: 'warning',
+                    title: 'Strong Winds',
+                    message: `Wind speed is ${current.windspeed.toFixed(1)} km/h.`
+                });
+            }
+            pestSensors.forEach(sensor => {
+                console.log(sensor.detectionlevel)
+                if (sensor.detectionlevel === 'High' || sensor.status === 'Warning') {
+                    console.log(sensor.detectionlevel)
+                    alerts.push({
+                        level: 'Warning',
+                        type: 'warning',
+                        title: 'Pest Risk',
+                        message: `Sensor readings suggest elevated pest pressure in Padre Garcia. ${pestNote}`
+                    });
+                }
+            })
+
+            if (alerts.length === 0) {
+                alerts.push({
+                    level: 'Safe',
+                    type: 'safe',
+                    title: 'All Clear',
+                    message: 'No active alerts for Padre Garcia at the moment.'
+                });
+            }
+
+            const list = document.querySelector('#alertlist');
+            list.style.listStyleType = "none";
+
+            // Quick safety check to prevent crashes if the HTML is missing
+            if (!list) {
+                console.error("Could not find the list element in the HTML!");
+                return;
+            }
+
+            // Clear out any existing rows
+            list.innerHTML = '';
+            alertInfo.style.display = "none";
+            alerts.forEach(alert => {
+                const li = document.createElement('li');
+
+                // 2. Use innerHTML instead of textContent so the <strong> tags actually work!
+                li.innerHTML = `
+                <div class="alert ${alert.type}">
+                    <span class="alert-status alert-${alert.type}" aria-hidden="true"></span>
+                    <strong>${alert.level}</strong>: ${alert.message}
+                </div>
+                `;
+
+                list.appendChild(li);
+            });
+
+        }
+
+        //Insert post
+        async function insertPost(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("product-name").value;
+            const description = document.getElementById("product-description").value;
+            const price = document.getElementById("product-price").value;
+            const quantity = document.getElementById("product-quantity").value;
+            const imageFile = document.getElementById("product-image-input").files[0];
+            let imageUrl;
+            if (imageFile) {
+                imageUrl = await uploadImage(imageFile);
+
+            }
+
+            if (currentUserRole !== 'seller') {
+                alert('Only seller accounts can list products.');
+                return;
+            }
+
+            const productPayload = {
+                name: name,
+                description: description,
+                price: price,
+                unit: "kg",
+                image: imageUrl,
+                seller: currentUserEmail || 'Anonymous Seller'
+            };
+            if (currentUserId) {
+                productPayload.seller_id = currentUserId;
+            }
+            const location = document.getElementById('product-location').value;
+            if (location) {
+                productPayload.location = location;
+            }
+            let { error } = await supabase
+                .from('marketplace')
+                .insert([productPayload]);
+
+            if (error && productPayload.seller_id) {
+                console.warn('Initial marketplace insert failed, retrying without seller_id:', error.message);
+                delete productPayload.seller_id;
+                const retry = await supabase
+                    .from('marketplace')
+                    .insert([productPayload]);
+                error = retry.error;
+            }
+
+            if (error) {
+                console.error("Error inserting data:", error);
+                alert("Failed to save product: " + (error.message || 'Please check console.'));
+                return;
+            } else {
+                alert(`Product "${name}" listed successfully!\nDescription: ${description}`);
+            }
+
+            // reset form
+            event.target.reset();
+            await loadMarketPlace();
+        }
+
+        document.querySelector(".sell-form")
+            .addEventListener("submit", insertPost);
+
+        document.getElementById("chat-form")
+            .addEventListener("submit", sendChatMessage);
+
+        document.getElementById("close-chat")
+            .addEventListener("click", closeChatPanel);
+
+        document.getElementById("edit-form")
+            .addEventListener("submit", saveProductEdit);
+
+        document.getElementById("close-edit")
+            .addEventListener("click", closeEditPanel);
+
+        function setupBuyButtons() {
+            document.querySelectorAll(".buyBtn").forEach(button => {
+                button.addEventListener("click", async () => {
+                    const item = {
+                        id: button.dataset.id,
+                        name: button.dataset.name,
+                        seller: button.dataset.seller,
+                        price: button.dataset.price,
+                        description: button.dataset.description,
+                        image: button.dataset.image
+                    };
+                    await openChat(item);
+                });
+            });
+        }
+
+        async function openChat(item) {
+            if (!currentUserEmail) {
+                alert("Please log in before starting a negotiation.");
+                return;
+            }
+
+            currentChatProduct = item;
+            document.getElementById("chat-product-title").innerText = `Chat about ${item.name}`;
+            document.getElementById("chat-product-seller").innerText = `Seller: ${item.seller || 'Unknown Seller'}`;
+            document.getElementById("negotiation-panel").classList.remove("hidden");
+            await loadChatHistory(item.id);
+        }
+
+        async function loadChatHistory(productId) {
+            const { data, error } = await supabase
+                .from('marketplace_chat')
+                .select('*')
+                .eq('product_id', productId)
+                .order('created_at', { ascending: true });
+
+            const chatMessages = document.getElementById('chat-messages');
+            chatMessages.innerHTML = '';
+
+            if (error) {
+                console.error('Error loading chat history:', error);
+                chatMessages.innerHTML = '<div class="chat-empty">Unable to load negotiation history.</div>';
+                return;
+            }
+
+            if (!data || data.length === 0) {
+                chatMessages.innerHTML = '<div class="chat-empty">No messages yet. Start the negotiation below.</div>';
+                return;
+            }
+
+            data.forEach(message => {
+                const messageBubble = document.createElement('div');
+                messageBubble.className = message.sender === currentUserEmail ? 'chat-bubble chat-bubble-sent' : 'chat-bubble chat-bubble-received';
+                messageBubble.innerHTML = `
+                    <div class="chat-sender">${message.sender === currentUserEmail ? 'You' : message.sender}</div>
+                    <div class="chat-text">${message.message}</div>
+                    <div class="chat-time">${new Date(message.created_at).toLocaleString()}</div>
+                `;
+                chatMessages.appendChild(messageBubble);
+            });
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        async function sendChatMessage(event) {
+            event.preventDefault();
+            const textInput = document.getElementById('chat-input');
+            const message = textInput.value.trim();
+            if (!message || !currentChatProduct) return;
+
+            const { error } = await supabase
+                .from('marketplace_chat')
+                .insert([
+                    {
+                        product_id: currentChatProduct.id,
+                        product_name: currentChatProduct.name,
+                        seller: currentChatProduct.seller || 'Unknown Seller',
+                        buyer: currentUserEmail,
+                        sender: currentUserEmail,
+                        message: message
+                    }
+                ]);
+
+            if (error) {
+                console.error('Error saving chat message:', error);
+                alert('Unable to send message. Please try again.');
+                return;
+            }
+
+            textInput.value = '';
+            await loadChatHistory(currentChatProduct.id);
+        }
+
+        function closeChatPanel() {
+            document.getElementById('negotiation-panel').classList.add('hidden');
+        }
+
+        function closeEditPanel() {
+            document.getElementById('edit-panel').classList.add('hidden');
+        }
+
+        function setupMarketActions() {
+            const marketItems = document.getElementById('market_items');
+            if (!marketItems || marketItems._actionsAttached) return;
+            marketItems._actionsAttached = true;
+
+            marketItems.addEventListener('click', async event => {
+                const buyButton = event.target.closest('.buyBtn');
+                if (buyButton) {
+                    const item = {
+                        id: buyButton.dataset.id,
+                        name: buyButton.dataset.name,
+                        seller: buyButton.dataset.seller,
+                        price: buyButton.dataset.price,
+                        description: buyButton.dataset.description,
+                        location: buyButton.dataset.location,
+                        image: buyButton.dataset.image
+                    };
+                    await openChat(item);
+                    return;
+                }
+
+                const editButton = event.target.closest('.editBtn');
+                if (editButton) {
+                    const product = {
+                        id: editButton.dataset.id,
+                        name: editButton.dataset.name,
+                        description: editButton.dataset.description,
+                        price: editButton.dataset.price,
+                        location: editButton.dataset.location,
+                        seller: editButton.dataset.seller,
+                        image: editButton.dataset.image
+                    };
+                    console.log('Edit button clicked for product', product);
+                    openEditPanel(product);
+                    return;
+                }
+
+                const deleteButton = event.target.closest('.deleteBtn');
+                if (deleteButton) {
+                    const productId = deleteButton.dataset.id;
+                    console.log('Delete button clicked for productId', productId);
+                    if (confirm('Delete this listing?')) {
+                        await deleteProduct(productId);
+                    }
+                }
+            });
+        }
+
+        async function openEditPanel(product) {
+            document.getElementById('edit-name').value = product.name || '';
+            document.getElementById('edit-description').value = product.description || '';
+            document.getElementById('edit-price').value = product.price || '';
+            document.getElementById('edit-location').value = product.location || '';
+            document.getElementById('edit-seller').value = product.seller || currentUserEmail || '';
+            const imagePreview = document.getElementById('edit-image-preview');
+            const currentImage = document.getElementById('edit-current-image');
+            if (product.image) {
+                currentImage.src = product.image;
+                imagePreview.style.display = 'block';
+            } else {
+                imagePreview.style.display = 'none';
+            }
+            document.getElementById('edit-image-input').value = '';
+            document.getElementById('edit-product-id').value = product.id;
+            document.getElementById('edit-panel').dataset.productId = product.id;
+            document.getElementById('edit-panel').classList.remove('hidden');
+        }
+
+        async function saveProductEdit(event) {
+            event.preventDefault();
+            const productId = document.getElementById('edit-product-id').value || document.getElementById('edit-panel').dataset.productId;
+            console.log('Saving product edit for id', productId);
+            const name = document.getElementById('edit-name').value.trim();
+            const description = document.getElementById('edit-description').value.trim();
+            const price = document.getElementById('edit-price').value;
+            const location = document.getElementById('edit-location').value.trim();
+            const seller = document.getElementById('edit-seller').value.trim();
+            const imageFile = document.getElementById('edit-image-input').files[0];
+
+            const updatePayload = {
+                name,
+                description,
+                price,
+                location,
+                seller
+            };
+
+            if (imageFile) {
+                const newImageUrl = await uploadImage(imageFile);
+                if (newImageUrl) {
+                    updatePayload.image = newImageUrl;
+                }
+            }
+
+            Object.keys(updatePayload).forEach(key => {
+                if (updatePayload[key] === '') {
+                    delete updatePayload[key];
+                }
+            });
+
+            console.log('Updating product', productId, updatePayload);
+            const { error } = await supabase
+                .from('marketplace')
+                .update(updatePayload)
+                .eq('id', productId);
+
+            if (error) {
+                console.error('Error updating product:', error);
+                alert('Failed to update product: ' + (error.message || 'Please check console.'));
+                return;
+            }
+
+            closeEditPanel();
+            await loadMarketPlace();
+        }
+
+        async function deleteProduct(productId) {
+            const { error } = await supabase
+                .from('marketplace')
+                .delete()
+                .eq('id', productId);
+
+            if (error) {
+                console.error('Error deleting product:', error.message);
+                alert('Failed to delete product.');
+                return;
+            }
+
+            await loadMarketPlace();
+        }
+
+        async function loadMarketPlace() {
+            const { data, error } = await supabase
+                .from('marketplace')
+                .select('*')
+
+            if (error) {
+                console.error("Error:", error);
+                return
+            }
+
+            console.log("market data:", data)
+
+            renderMarketPlace(data)
+            setupMarketActions();
+        }
+
+        function escapeHtml(value) {
+            return String(value || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function renderMarketPlace(data) {
+
+            const marketPlaceList = document.querySelector("#market_items");
+            marketPlaceList.innerHTML = '';
+
+            data.forEach(item => {
+                const isSeller = (item.seller_id && item.seller_id === currentUserId) || item.seller === currentUserEmail;
+                const actionButtons = [];
+                if (!isSeller) {
+                    actionButtons.push(`
+                        <button class="buyBtn" 
+                            data-id="${escapeHtml(item.id)}"
+                            data-name="${escapeHtml(item.name)}"
+                            data-seller="${escapeHtml(item.seller || 'Unknown Seller')}"
+                            data-price="${escapeHtml(item.price)}"
+                            data-description="${escapeHtml(item.description)}"
+                            data-location="${escapeHtml(item.location || '')}"
+                            data-quantity="${escapeHtml(item.quantity || '')}"
+                            data-image="${escapeHtml(item.image || '')}">
+                            Buy Now
+                        </button>
+                    `);
+                }
+                if (isSeller) {
+                    actionButtons.push(`
+                        <button class="editBtn button-outline" 
+                            data-id="${escapeHtml(item.id)}"
+                            data-name="${escapeHtml(item.name)}"
+                            data-description="${escapeHtml(item.description)}"
+                            data-price="${escapeHtml(item.price)}"
+                            data-location="${escapeHtml(item.location || '')}"
+                            data-seller="${escapeHtml(item.seller || '')}"
+                            data-quantity="${escapeHtml(item.quantity || '')}"
+                            data-image="${escapeHtml(item.image || '')}">
+                            Edit
+                        </button>
+                        <button class="deleteBtn button-outline" data-id="${escapeHtml(item.id)}">Delete</button>
+                    `);
+                }
+
+                const productCard = `
+            <div class="product-card">
+                <img class="card-image" src="${escapeHtml(item.image || 'placeholder.svg')}" alt="${escapeHtml(item.name)}">
+                <h4>${escapeHtml(item.name)}</h4>
+                <p>${escapeHtml(item.description)}</p>
+                <p class="location">Location: ${escapeHtml(item.location || 'Not specified')}</p>
+                ${item.quantity ? `<p class="quantity">Quantity: ${escapeHtml(item.quantity)}</p>` : ''}
+                <p class="price">₱${escapeHtml(item.price)}</p>
+                <p class="seller">Posted by: ${escapeHtml(item.seller || 'Unknown Seller')}</p>
+                <div class="card-actions">
+                    ${actionButtons.join('')}
+                </div>
+            </div>
+        `;
+
+                marketPlaceList.innerHTML += productCard;
+            });
+        }
+
+        async function uploadImage(file) {
+            const fileExt = file.name.split('.').pop();
+            const fileName = `${Date.now()}.${fileExt}`;
+            const filePath = `products/${fileName}`;
+
+            const { data, error } = await supabase.storage
+                .from('products') // your bucket name
+                .upload(filePath, file);
+
+            if (error) {
+                console.error("Upload error:", error.message);
+                return null;
+            }
+
+            // Get public URL
+            const { data: urlData } = supabase.storage
+                .from('products')
+                .getPublicUrl(filePath);
+
+            return urlData.publicUrl;
+        }
+
+        async function checkUserSession() {
+            const { data, error } = await supabase.auth.getSession();
+            const session = data?.session;
+
+            if (!session) {
+                console.log("Session invalid → redirecting");
+                window.location.href = "login.html";
+            }
+
+            const user = session.user;
+            currentUserEmail = user.email;
+            currentUserId = user.id;
+            currentUserRole = user.user_metadata?.role || 'buyer';
+            console.log("email:", user.email, user.id, "role:", currentUserRole);
+
+            updateHeaderActions();
+            updateAccountUI();
+            console.log("Session valid → redirecting");
+        }
+
+        function updateHeaderActions() {
+            const headerActions = document.getElementById('header-actions');
+            if (!headerActions) return;
+
+            headerActions.innerHTML = `
+                <span class="header-user">${currentUserEmail}</span>
+                <button id="logout-button" class="button button-outline">Logout</button>
+            `;
+
+            const logoutButton = document.getElementById('logout-button');
+            if (logoutButton) {
+                logoutButton.addEventListener('click', logoutUser);
+            }
+        }
+
+        async function logoutUser() {
+            const { error } = await supabase.auth.signOut();
+            if (error) {
+                alert('Logout failed: ' + error.message);
+                return;
+            }
+            window.location.href = 'login.html';
+        }
+
+        function updateAccountUI() {
+            const sellForm = document.querySelector('.sell-form');
+            if (!sellForm) return;
+
+            const existingNote = document.querySelector('.info-note');
+            if (existingNote) existingNote.remove();
+
+            if (currentUserRole !== 'seller') {
+                sellForm.style.display = 'none';
+                const sellerNote = document.createElement('div');
+                sellerNote.className = 'info-note';
+                sellerNote.innerText = 'Buyer accounts can browse and negotiate in the marketplace. Seller accounts can list products here.';
+                sellForm.parentNode.insertBefore(sellerNote, sellForm);
+            } else {
+                sellForm.style.display = 'grid';
+            }
+        }
+
+        // 1. Create a single channel for your database changes
+        const dbChannel = supabase.channel('my-farm-updates');
+
+        dbChannel
+            // 2. Listen for changes on the 'weather' table
+            .on(
+                'postgres_changes',
+                { event: '*', schema: 'public', table: 'weather' },
+                (payload) => {
+                    console.log('Weather table changed:', payload);
+                    // Re-fetch the data to update the UI
+                    loadWeather();
+                }
+            )
+            // 3. Chain another listener for the 'pestsensor' table
+            .on(
+                'postgres_changes',
+                { event: '*', schema: 'public', table: 'pestsensor' },
+                (payload) => {
+                    console.log('Pest sensor table changed:', payload);
+                    // Re-fetch the data to update the UI
+                    loadPestSensors();
+                }
+            )
+
+            .on(
+                'postgres_changes',
+                { event: '*', schema: 'public', table: 'crop' },
+                (payload) => {
+                    console.log('crop table changed:', payload);
+                    // Re-fetch the data to update the UI
+                    loadCropStatus();
+                }
+            )
+
+            .on(
+                'postgres_changes',
+                { event: '*', schema: 'public', table: 'marketplace' },
+                (payload) => {
+                    console.log('market table changed:', payload);
+                    // Re-fetch the data to update the UI
+                    loadMarketPlace();
+                }
+            )
+
+            // 4. Finally, subscribe to start listening!
+            .subscribe((status) => {
+                if (status === 'SUBSCRIBED') {
+                    console.log('Successfully connected to real-time updates!');
+                }
+            });
+            await checkUserSession()
+        await loadWeather()
+        await loadPestSensors()
+        await loadCropStatus()
+        await updateWeatherTable()
+        await updateAlerts()
+        await loadMarketPlace()
+        await loadWeatherSensor()
+    </script>
+</body>
+
+</html>
