@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriGuard Chat</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-branding">
+            <div style="display:flex; align-items:center; gap:0.8rem; flex-wrap:wrap;">
+                <img class="site-logo" src="logo.svg" alt="AgriGuard logo">
+                <div>
+                    <h1>Marketplace Chat</h1>
+                    <p>Chat with the seller or buyer in a dedicated window.</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a class="button button-outline" href="index.html">Back</a>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="hero-section" style="grid-template-columns: 1fr;">
+            <div class="hero-card" style="padding: 24px;">
+                <h2 id="product-name">Loading product...</h2>
+                <p><strong>Seller:</strong> <span id="seller-name"></span></p>
+                <div id="seller-view-controls" style="margin: 18px 0; display: none;">
+                    <label for="buyer-select" style="font-weight: 600; display:block; margin-bottom: 10px;">Select buyer conversation</label>
+                    <select id="buyer-select" style="width:100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #d1d5db;"></select>
+                </div>
+                <div id="chat-status" class="alert info" style="display:none; margin-top: 12px;"></div>
+                <div id="chat-messages" class="chat-messages" style="min-height: 360px; margin-top: 12px;"></div>
+                <form id="chat-form" class="chat-form" style="margin-top: 18px;">
+                    <input id="chat-input" type="text" placeholder="Type your message..." autocomplete="off" required>
+                    <button type="submit" class="button button-primary">Send</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 AgriGuard. All rights reserved.</p>
+    </footer>
+    <script type="module" src="chat.js"></script>
+</body>
+</html>
